@@ -39,9 +39,11 @@
   }
 
   // ----- comparison -----
-  function num(g, a, close) {
+  // flip: for Finish, 1st place is the top of the list, so a lower answer number means "up"
+  function num(g, a, close, flip) {
     const cls = g === a ? "g" : Math.abs(g - a) <= close ? "y" : "n";
-    return { cls, text: g + (g < a ? " ▲" : g > a ? " ▼" : "") };
+    const up = flip ? g > a : g < a, down = flip ? g < a : g > a;
+    return { cls, text: g + (up ? " ▲" : down ? " ▼" : "") };
   }
   function compare(g) {
     const shared = g.p.filter((x) => answer.p.includes(x)).length;
@@ -52,7 +54,7 @@
       { cls: same ? "g" : shared ? "y" : "n", text: g.p.join(" / ") },
       { cls: g.g === answer.g ? "g" : "n", text: g.g },
       num(g.a, answer.a, 5),
-      num(g.pl, answer.pl, 2),
+      num(g.pl, answer.pl, 2, true),
       { cls: g.sn === answer.sn ? "g" : "n", text: g.sn },
     ];
   }
