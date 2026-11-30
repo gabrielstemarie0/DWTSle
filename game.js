@@ -113,7 +113,7 @@
         let best = cells[0]; cells.forEach((c) => { if (RANK[c.cls] >= RANK[best.cls]) best = c; });
         if (best.cls === "n") {   // nothing matched yet: list what is ruled out
           const out = [...new Set(cells.flatMap((c) => c.text.split(" / ")))];
-          val.appendChild(chip("n", "not " + out.slice(0, 3).join(", ") + (out.length > 3 ? " +" + (out.length - 3) : ""), "small"));
+          val.appendChild(chip("n", "Not " + out.slice(0, 3).join(", ") + (out.length > 3 ? " +" + (out.length - 3) : ""), "small"));
         } else val.appendChild(chip(best.cls, best.text));
       } else {
         const exact = cells.find((c) => c.cls === "g");
