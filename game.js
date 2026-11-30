@@ -125,9 +125,9 @@
           const above = cells.filter((c) => c.dir === "down").sort((x, y) => (flip ? y.v - x.v : x.v - y.v))[0];
           const below = cells.filter((c) => c.dir === "up").sort((x, y) => (flip ? x.v - y.v : y.v - x.v))[0];
           const f = document.createElement("div"); f.className = "frac";
-          f.appendChild(above ? chip(above.cls, String(above.v)) : chip("empty", "?"));
+          f.appendChild(above ? chip(above.cls, above.text) : chip("empty", "?"));
           const line = document.createElement("div"); line.className = "fline"; f.appendChild(line);
-          f.appendChild(below ? chip(below.cls, String(below.v)) : chip("empty", "?"));
+          f.appendChild(below ? chip(below.cls, below.text) : chip("empty", "?"));
           val.appendChild(f);
         }
       }
