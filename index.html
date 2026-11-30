@@ -36,12 +36,19 @@
     <button id="hint-ini" type="button" class="hint" disabled></button>
   </div>
 
-  <div class="scroller">
-    <div id="grid" class="grid">
-      <div class="row head">
-        <div>Celebrity</div><div>Season</div><div>Known as</div><div>Gender</div><div>Age</div><div>Finish</div><div>Premiere</div>
+  <div class="play">
+    <div class="scroller">
+      <div id="grid" class="grid">
+        <div class="row head">
+          <div>Celebrity</div><div>Season</div><div>Known as</div><div>Gender</div><div>Age</div><div>Finish</div><div>Premiere</div>
+        </div>
       </div>
     </div>
+    <aside class="answerbar" aria-label="Answer so far">
+      <h2>Answer so far</h2>
+      <div id="bar-rows"></div>
+      <div id="bar-hints" class="ab-hints" hidden></div>
+    </aside>
   </div>
 
   <section id="end" hidden>

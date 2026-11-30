@@ -35,7 +35,7 @@
     } else {
       answer = C[POOL[Math.floor(Math.random() * POOL.length)]];
     }
-    updateHints();
+    updateHints(); updateBar();
   }
 
   // ----- comparison -----
@@ -43,7 +43,7 @@
   function num(g, a, close, flip) {
     const cls = g === a ? "g" : Math.abs(g - a) <= close ? "y" : "n";
     const up = flip ? g > a : g < a, down = flip ? g < a : g > a;
-    return { cls, text: g + (up ? " ▲" : down ? " ▼" : "") };
+    return { cls, text: g + (up ? " ▲" : down ? " ▼" : ""), num: true, v: g, dir: up ? "up" : down ? "down" : "", flip: !!flip };
   }
   function compare(g) {
     const shared = g.p.filter((x) => answer.p.includes(x)).length;
@@ -60,7 +60,7 @@
   }
   function addGuess(g, animate = true) {
     guesses.push(g);
-    updateHints();
+    updateHints(); updateBar();
     const row = document.createElement("div"); row.className = "row";
     compare(g).forEach((c, i) => {
       const d = document.createElement("div");
@@ -91,6 +91,56 @@
     input.disabled = true;
   }
 
+  // ----- answer bar: the best-known answer per category, built from every guess -----
+  const BAR = [
+    { i: 1, label: "Season", num: true }, { i: 2, label: "Known as" }, { i: 3, label: "Gender" },
+    { i: 4, label: "Age", num: true }, { i: 5, label: "Finish", num: true }, { i: 6, label: "Premiere" },
+  ];
+  const RANK = { g: 3, y: 2, n: 1 };
+  function chip(cls, text, extra) {
+    const c = document.createElement("div"); c.className = "chip " + cls + (extra ? " " + extra : ""); c.textContent = text; return c;
+  }
+  function updateBar() {
+    const box = $("bar-rows"); if (!box) return; box.innerHTML = "";
+    const cmp = guesses.map(compare);
+    BAR.forEach((b) => {
+      const row = document.createElement("div"); row.className = "brow";
+      const lab = document.createElement("div"); lab.className = "blabel"; lab.textContent = b.label; row.appendChild(lab);
+      const val = document.createElement("div"); val.className = "bval"; row.appendChild(val);
+      const cells = cmp.map((c) => c[b.i]);
+      if (!cells.length) val.appendChild(chip("empty", "?"));
+      else if (!b.num) {
+        let best = cells[0]; cells.forEach((c) => { if (RANK[c.cls] >= RANK[best.cls]) best = c; });
+        if (best.cls === "n") {   // nothing matched yet: list what is ruled out
+          const out = [...new Set(cells.flatMap((c) => c.text.split(" / ")))];
+          val.appendChild(chip("n", "not " + out.slice(0, 3).join(", ") + (out.length > 3 ? " +" + (out.length - 3) : ""), "small"));
+        } else val.appendChild(chip(best.cls, best.text));
+      } else {
+        const exact = cells.find((c) => c.cls === "g");
+        if (exact) val.appendChild(chip("g", String(exact.v)));
+        else if (cells.length === 1) val.appendChild(chip(cells[0].cls, cells[0].text));
+        else {
+          const flip = cells[0].flip;
+          // guesses whose arrow points down sit above the answer, arrow up sit below it
+          const above = cells.filter((c) => c.dir === "down").sort((x, y) => (flip ? y.v - x.v : x.v - y.v))[0];
+          const below = cells.filter((c) => c.dir === "up").sort((x, y) => (flip ? x.v - y.v : y.v - x.v))[0];
+          const f = document.createElement("div"); f.className = "frac";
+          f.appendChild(above ? chip(above.cls, String(above.v)) : chip("empty", "?"));
+          const line = document.createElement("div"); line.className = "fline"; f.appendChild(line);
+          f.appendChild(below ? chip(below.cls, String(below.v)) : chip("empty", "?"));
+          val.appendChild(f);
+        }
+      }
+      box.appendChild(row);
+    });
+    const hb = $("bar-hints"); hb.innerHTML = "";
+    const lines = [];
+    if (hints.pro) lines.push(["Pro partner", answer.pro]);
+    if (hints.ini) lines.push(["Initials", initials(answer.n)]);
+    lines.forEach(([k, v]) => { const d = document.createElement("div"); d.className = "bh"; d.innerHTML = "<span></span><strong></strong>"; d.firstChild.textContent = k; d.lastChild.textContent = v; hb.appendChild(d); });
+    hb.hidden = !lines.length;
+  }
+
   // ----- hints -----
   const PRO_AT = 5, INI_AT = 10;
   function initials(n) {
@@ -106,6 +156,7 @@
     else { btn.disabled = done; btn.innerHTML = `<span>${label} hint</span><small>${done ? "game over" : "tap to reveal"}</small>`; }
   }
   function updateHints() {
+    if (typeof updateBar === "function") updateBar();
     paintHint($("hint-pro"), hints.pro, PRO_AT, "Pro partner", answer.pro);
     paintHint($("hint-ini"), hints.ini, INI_AT, "Initials", initials(answer.n));
   }
