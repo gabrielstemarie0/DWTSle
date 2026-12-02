@@ -64,7 +64,9 @@ header,main{position:relative;z-index:1}
 .logo .s2{animation-delay:1.2s;color:#e9ebf5}
 .mball{display:inline-block;position:relative;vertical-align:baseline;width:.5em;height:.5em;margin:0 .02em;border-radius:50%;-webkit-text-fill-color:initial;background:radial-gradient(circle at 34% 28%,#fff,#d5d7e4 26%,#7d8095 62%,#2c2c3a);box-shadow:0 0 22px 4px #ffffff55,0 0 40px 8px #e8c35a33;filter:none}
 .mball::before{content:"";position:absolute;left:50%;bottom:100%;width:2px;height:120px;background:linear-gradient(#0000,#e9ebf5aa)}
-.mball::after{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-linear-gradient(0deg,#0007 0 1px,transparent 1px 7px),repeating-linear-gradient(90deg,#0007 0 1px,transparent 1px 7px),radial-gradient(circle at 70% 70%,#e8c35a55,transparent 50%);animation:tw 2.4s ease-in-out infinite alternate}
+.mball::after{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-linear-gradient(0deg,#0007 0 1px,transparent 1px 7px),repeating-linear-gradient(90deg,#0007 0 1px,transparent 1px 7px),radial-gradient(circle at 70% 70%,#e8c35a55,transparent 50%);animation:tw 2.4s ease-in-out infinite alternate,mspin 1.4s linear infinite}
+/* mirror-ball spin: the vertical facet lines slide sideways */
+@keyframes mspin{from{background-position:0 0,0 0,0 0}to{background-position:0 0,7px 0,0 0}}
 @keyframes tw{from{opacity:.55}to{opacity:1}}
 .sub{font-family:Cinzel,Georgia,serif;font-weight:500;letter-spacing:.2em;text-transform:uppercase;font-size:.72rem;color:#d9dbe6}
 header{padding-top:84px}
