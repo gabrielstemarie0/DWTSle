@@ -17,10 +17,6 @@
 <header>
   <h1 class="logo" aria-label="DWTStardles"><span class="star" aria-hidden="true">✦</span><span class="word" aria-hidden="true">DWTSt<i class="mball"></i>rdles</span><span class="star s2" aria-hidden="true">✦</span></h1>
   <p class="sub">Dancing with the Stars &middot; Daily Guessing Game</p>
-  <div class="bar">
-    <button id="help-btn" type="button">How to play</button>
-    <button id="mode-btn" type="button" title="Switch between the daily puzzle and random practice">Daily</button>
-  </div>
 </header>
 
 <main>
@@ -57,7 +53,6 @@
     <p id="end-text"></p>
     <div class="actions">
       <button id="share" type="button">Copy result</button>
-      <button id="again" type="button" hidden>Play another</button>
     </div>
     <a class="next" href="https://thedailystation.com/turntable/">
       <span class="next-k">Next Original</span>
@@ -67,25 +62,6 @@
     </a>
   </section>
 </main>
-
-<dialog id="help">
-  <h2>How to play</h2>
-  <p>A mystery <strong>Dancing with the Stars</strong> (US) celebrity is picked each day. Guess any contestant and see how they compare in 6 categories.</p>
-  <div class="legend">
-    <span class="cell g">Match</span><span class="cell y">Close / partly</span><span class="cell n">No match</span>
-  </div>
-  <ul>
-    <li><b>Season</b> and <b>Age</b>: ▲ means the answer is higher, ▼ lower. Yellow is within 2 seasons or 5 years.</li>
-    <li><b>Finish</b>: 1st place is at the top. ▲ means the answer finished better (closer to 1st), ▼ means they finished lower down. Yellow is within 2 places.</li>
-    <li><b>Known as</b>: what they were famous for. Yellow means they share at least one.</li>
-    <li><b>Age</b> is their age when their season premiered.</li>
-    <li>A finish of 1 means they won the mirrorball trophy. Bigger numbers went home earlier.</li>
-    <li><b>Hints</b>: after 5 guesses you can reveal their pro partner. After 10 guesses you can reveal their initials.</li>
-    <li>Guesses are unlimited. Daily puzzles change at midnight local time.</li>
-  </ul>
-  <p class="fine">Data compiled from public Wikipedia season pages; ages and finishes are approximate.</p>
-  <form method="dialog"><button>Got it</button></form>
-</dialog>
 
 <script src="data.js"></script>
 <script src="photos.js"></script>

@@ -24,8 +24,7 @@
 
   function start(m) {
     mode = m;
-    $("mode-btn").textContent = m === "daily" ? "Daily" : "Practice";
-    guesses = []; done = false; hints = { pro: false, ini: false }; $("end").hidden = true; $("again").hidden = m === "daily";
+    guesses = []; done = false; hints = { pro: false, ini: false }; $("end").hidden = true;
     grid.querySelectorAll(".row:not(.head)").forEach((r) => r.remove());
     statusEl.textContent = "";
     if (m === "daily") {
@@ -204,14 +203,10 @@
   });
 
   // ----- buttons -----
-  $("help-btn").addEventListener("click", () => $("help").showModal());
-  $("mode-btn").addEventListener("click", () => { input.disabled = false; start(mode === "daily" ? "practice" : "daily"); });
-  $("again").addEventListener("click", () => { input.disabled = false; start("practice"); });
   $("share").addEventListener("click", async () => {
     const text = `DWTStardles ${mode === "daily" ? dayKey() : "(practice)"} ${guesses.length} guesses\n` + [...guesses].map(emoji).join("\n") + "\nthedailystation.com/dwtstardles";
     try { await navigator.clipboard.writeText(text); statusEl.textContent = "Copied!"; } catch { statusEl.textContent = text; }
   });
 
   start("daily"); updateHints();
-  if (!store.get("bd-seen")) { store.set("bd-seen", 1); $("help").showModal(); }
 })();
