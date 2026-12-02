@@ -31,7 +31,7 @@
     if (m === "daily") {
       answer = dailyAnswer();
       const saved = store.get("bd-daily");
-      if (saved && saved.day === dayKey()) { hints = Object.assign(hints, saved.hints || {}); saved.names.forEach((n) => addGuess(C.find((c) => c.n === n), false)); }
+      if (saved && saved.day === dayKey()) { hints = Object.assign(hints, saved.hints || {}); saved.names.map((n) => C.find((c) => c.n === n)).filter(Boolean).forEach((c) => addGuess(c, false)); }
     } else {
       answer = C[POOL[Math.floor(Math.random() * POOL.length)]];
     }
