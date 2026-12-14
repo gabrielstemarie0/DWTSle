@@ -208,5 +208,22 @@
     try { await navigator.clipboard.writeText(text); statusEl.textContent = "Copied!"; } catch { statusEl.textContent = text; }
   });
 
+  // ----- marquee: a continuous string of bulbs around the guess bar -----
+  const NS = "http://www.w3.org/2000/svg";
+  function drawMarquee() {
+    const form = $("guess-form"); if (!form) return;
+    let svg = form.querySelector(".marquee");
+    if (!svg) { svg = document.createElementNS(NS, "svg"); svg.setAttribute("class", "marquee"); svg.setAttribute("aria-hidden", "true"); svg.appendChild(document.createElementNS(NS, "rect")); form.prepend(svg); }
+    const w = form.offsetWidth, h = form.offsetHeight, inset = 8, rw = w - inset * 2, rh = h - inset * 2, r = rh / 2;
+    const perimeter = 2 * (rw - rh) + Math.PI * rh, count = Math.max(8, Math.round(perimeter / 15));
+    svg.setAttribute("width", w); svg.setAttribute("height", h); svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+    const rect = svg.firstChild;
+    rect.setAttribute("x", inset); rect.setAttribute("y", inset); rect.setAttribute("width", rw); rect.setAttribute("height", rh); rect.setAttribute("rx", r);
+    rect.setAttribute("stroke-width", 9); rect.setAttribute("stroke-dasharray", `0 ${perimeter / count}`);
+  }
+  drawMarquee();
+  if (window.ResizeObserver) new ResizeObserver(drawMarquee).observe($("guess-form")); else window.addEventListener("resize", drawMarquee);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawMarquee);
+
   start("daily"); updateHints();
 })();
