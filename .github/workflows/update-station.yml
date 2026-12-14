@@ -1,0 +1,47 @@
+# When the game changes on main, tell thedailystation.com to pick it up right away.
+# The main site (himothy-star/the-daily-station) has a "Sync Originals" workflow that copies this game's files
+# into its public/dwtstardles/ folder; by itself it only runs on GitHub's slow schedule.
+#
+# One-time setup: add a repository secret named STATION_SYNC_TOKEN (Settings > Secrets and variables > Actions).
+# It must be a token that may run workflows on himothy-star/the-daily-station. Until it exists, this workflow
+# just prints a warning and does nothing.
+name: Update thedailystation.com
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "**.md"
+      - ".github/**"
+  workflow_dispatch:
+concurrency:
+  group: update-station
+  cancel-in-progress: true   # a newer push replaces one that is still waiting
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    env:
+      TOKEN: ${{ secrets.STATION_SYNC_TOKEN }}
+    steps:
+      - name: Check the token is set
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "::warning::STATION_SYNC_TOKEN is not set, so thedailystation.com was NOT told about this push. See the comments at the top of this file."
+          fi
+      - name: Run Sync Originals now
+        if: env.TOKEN != ''
+        run: |
+          sleep 20
+          curl -fsS -X POST -H "Authorization: Bearer $TOKEN" -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/himothy-star/the-daily-station/actions/workflows/sync-dwtstardles.yml/dispatches \
+            -d '{"ref":"main"}'
+          echo "Asked the main site to sync."
+      # GitHub's raw file cache can serve files up to 5 minutes old, so ask once more after it expires.
+      # The sync only commits when something changed, so this second run is harmless if the first was fresh.
+      - name: Run Sync Originals again once the cache has expired
+        if: env.TOKEN != ''
+        run: |
+          sleep 330
+          curl -fsS -X POST -H "Authorization: Bearer $TOKEN" -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/himothy-star/the-daily-station/actions/workflows/sync-dwtstardles.yml/dispatches \
+            -d '{"ref":"main"}'
+          echo "Asked the main site to sync again."
