@@ -146,7 +146,7 @@ header{padding-top:64px}
 .logo .mball{width:.66em;height:.66em;margin:0 .03em}
 .logo .mball::before{height:140px}
 .sub{color:#e8c35a;letter-spacing:.3em;margin:.9rem 0 1rem}
-#guess-form{position:relative;max-width:580px;padding:22px 24px;border:2px solid #e8c35a;border-radius:46px;background:#0a0a0a99;margin:14px auto 0;gap:12px}
+#guess-form{position:relative;max-width:580px;padding:22px 24px;border:2px solid #e8c35a;border-radius:999px;background:#0a0a0a99;margin:14px auto 0;gap:12px}
 .marquee{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;filter:drop-shadow(0 0 5px #ffd24a)}
 .marquee rect{fill:none;stroke:#fff1b0;stroke-linecap:round}
 input{border-radius:24px;border:1.5px solid #e8c35a;background:#050505;padding:12px 18px}
@@ -163,5 +163,5 @@ input{border-radius:24px;border:1.5px solid #e8c35a;background:#050505;padding:1
 .av.ini{font-size:.8rem}
 #end{background:#04100c;border-color:#e8c35a;box-shadow:none}
 .next{background:linear-gradient(90deg,rgba(232,195,90,.14),transparent);border-color:#e8c35a55}
-@media(max-width:700px){#guess-form{padding:20px 14px;border-radius:34px}.dc{width:22px;height:22px}.dc::after{inset:3px}}
+@media(max-width:700px){#guess-form{padding:20px 16px}.dc{width:22px;height:22px}.dc::after{inset:3px}}
 .answerbar{max-height:calc(100vh - 92px);overflow-y:auto}@media(max-width:980px){.answerbar{max-height:none;overflow:visible}}

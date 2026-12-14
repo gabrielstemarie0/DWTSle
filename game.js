@@ -214,7 +214,7 @@
     const form = $("guess-form"); if (!form) return;
     let svg = form.querySelector(".marquee");
     if (!svg) { svg = document.createElementNS(NS, "svg"); svg.setAttribute("class", "marquee"); svg.setAttribute("aria-hidden", "true"); svg.appendChild(document.createElementNS(NS, "rect")); form.prepend(svg); }
-    const w = form.offsetWidth, h = form.offsetHeight, inset = 8, rw = w - inset * 2, rh = h - inset * 2, r = rh / 2;
+    const w = form.clientWidth, h = form.clientHeight, inset = 11, rw = w - inset * 2, rh = h - inset * 2, r = rh / 2;  // padding-box size: concentric with the pill-shaped frame
     const perimeter = 2 * (rw - rh) + Math.PI * rh, count = Math.max(8, Math.round(perimeter / 15));
     svg.setAttribute("width", w); svg.setAttribute("height", h); svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
     const rect = svg.firstChild;
