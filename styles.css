@@ -44,19 +44,7 @@ dialog::backdrop{background:#000a}
 /* ---- stage ---- */
 header,main{position:relative;z-index:1}
 .stage{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:linear-gradient(#05030c,#170b30 55%,#0a0517)}
-.curtain{position:absolute;top:0;bottom:16%;width:clamp(36px,11vw,160px);background:repeating-linear-gradient(90deg,#4a0818 0 12px,#8f1432 12px 26px,#5c0a1e 26px 38px)}
-.curtain::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0009,transparent 45%,#0009)}
-.curtain.l{left:0;box-shadow:12px 0 30px #000b;border-radius:0 0 60% 0/0 0 14% 0}
-.curtain.r{right:0;box-shadow:-12px 0 30px #000b;border-radius:0 0 0 60%/0 0 0 14%}
-.beam{position:absolute;top:30px;width:34vw;height:78%;transform-origin:50% 0;clip-path:polygon(47% 0,53% 0,100% 100%,0 100%);mix-blend-mode:screen;opacity:.8}
-.b1{left:6%;background:linear-gradient(rgba(255,214,120,.38),transparent 92%);animation:sway 9s ease-in-out infinite alternate}
-.b2{left:33%;background:linear-gradient(rgba(255,120,200,.3),transparent 92%);animation:sway 11s ease-in-out infinite alternate-reverse}
-.b3{right:6%;background:linear-gradient(rgba(110,200,255,.3),transparent 92%);animation:sway 10s ease-in-out infinite alternate}
-@keyframes sway{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
-.floor{position:absolute;left:-10%;right:-10%;bottom:0;height:26%;background:linear-gradient(#0000,#000a 95%),repeating-linear-gradient(90deg,#4d2f1b 0 70px,#3a2213 70px 72px),#3a2213;transform:perspective(420px) rotateX(48deg);transform-origin:50% 100%;border-top:2px solid #c9a22780}
-.pool{position:absolute;left:12%;right:12%;top:0;bottom:0;background:radial-gradient(ellipse at 50% 20%,#ffe8a655,transparent 65%)}
 .scroller{background:#0b0618c0;border:1px solid var(--line);border-radius:12px;padding:10px;backdrop-filter:blur(3px)}
-@media(prefers-reduced-motion:reduce){.beam{animation:none}}
 /* ---- logo ---- */
 .logo{margin:0;display:flex;align-items:center;justify-content:center;gap:.4em;font-family:'Dancing Script','Brush Script MT',cursive;font-style:normal;font-weight:700;font-size:clamp(2.7rem,9.4vw,5rem);line-height:1.25;letter-spacing:.01em}
 .logo .word{display:inline-block;padding:0 .16em!important;background:linear-gradient(100deg,#fff8d6 0%,#f0cf6a 22%,#b8862b 42%,#f4f4fa 58%,#a9aec2 78%,#e9ebf5 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 0 #3b2a05) drop-shadow(0 0 18px #e8c35a66);padding:0 .05em}
@@ -72,18 +60,9 @@ header,main{position:relative;z-index:1}
 header{padding-top:84px}
 /* ---- gold & silver stage ---- */
 .stage{background:radial-gradient(ellipse at 50% 18%,#3b2d10 0,#150f26 45%,#05030c 100%)}
-.curtain{background:repeating-linear-gradient(90deg,#7a5410 0 9px,#e8c35a 9px 15px,#fff3b8 15px 18px,#b8862b 18px 26px,#8e93a8 26px 30px,#f1f2fa 30px 33px,#6c7188 33px 38px)}
-.curtain::after{background:linear-gradient(90deg,#000b,transparent 40%,#000b),linear-gradient(#0000,#0008 92%)}
-.b1{background:linear-gradient(rgba(255,226,140,.5),transparent 92%)}
-.b2{background:linear-gradient(rgba(245,246,255,.42),transparent 92%)}
-.b3{background:linear-gradient(rgba(255,214,120,.42),transparent 92%)}
-.glitter{position:absolute;inset:46px 0 14% 0;background:radial-gradient(circle,#fff6c8 0 1.4px,transparent 2.4px) 0 0/97px 83px,radial-gradient(circle,#e9ebf5 0 1.2px,transparent 2.2px) 31px 40px/71px 109px,radial-gradient(circle,#f0cf6a 0 1px,transparent 2px) 14px 22px/53px 61px;animation:tw 3s ease-in-out infinite alternate;opacity:.7}
-.glitter.g2{background-position:50px 20px,10px 70px,40px 5px;animation-duration:4.3s;animation-direction:alternate-reverse}
-.floor{background:linear-gradient(#0000,#000b 96%),repeating-linear-gradient(90deg,#0000 0 69px,#e8c35a66 69px 71px),repeating-linear-gradient(0deg,#0000 0 49px,#c9ccdc44 49px 50px),linear-gradient(#2a1d0e,#171021);border-top:3px solid #f0cf6a}
-.pool{background:radial-gradient(ellipse at 50% 15%,#ffe9a888,transparent 55%),radial-gradient(ellipse at 28% 30%,#f4f4fa44,transparent 40%),radial-gradient(ellipse at 74% 30%,#f0cf6a44,transparent 40%)}
 .scroller{border-color:#e8c35a66;box-shadow:0 0 0 1px #f1f2fa22 inset,0 10px 40px #000a,0 0 30px #e8c35a22}
 #end{border-color:#f0cf6a;box-shadow:0 0 30px #e8c35a44}
-@media(prefers-reduced-motion:reduce){.logo .star,.mball::after,.glitter{animation:none}}
+@media(prefers-reduced-motion:reduce){.mball::after{animation:none}}
 .sub{margin:1.1rem 0 1rem}
 
 /* ---- photos ---- */
@@ -149,3 +128,40 @@ header{padding-top:84px}
   .frac .chip{width:100%}
 }
 .ab-hints[hidden]{display:none}
+
+/* ---- Art Deco Broadway ---- */
+body{background:#030a08}
+.stage{background:linear-gradient(#040404,#061a14 60%,#030a08)}
+.rays{position:absolute;left:50%;top:-40px;width:2200px;height:1100px;margin-left:-1100px;background:repeating-conic-gradient(from 0deg at 50% 0,transparent 0 3deg,rgba(232,195,90,.12) 3deg 3.7deg);-webkit-mask:linear-gradient(#000,transparent 85%);mask:linear-gradient(#000,transparent 85%)}
+.dframe{position:absolute;inset:14px;border:3px solid #e8c35a}
+.dframe.in{inset:26px;border-width:1px;opacity:.7}
+.dc{position:absolute;z-index:2;width:32px;height:32px;background:#040404;border:3px solid #e8c35a}
+.dc::after{content:"";position:absolute;inset:5px;background:#e8c35a}
+.dc.tl{left:14px;top:14px}.dc.tr{right:14px;top:14px}.dc.bl{left:14px;bottom:14px}.dc.br{right:14px;bottom:14px}
+.checker{position:absolute;left:0;right:0;bottom:0;height:64px;background:conic-gradient(#e8c35a 0 25%,#0a0a0a 0 50%,#e8c35a 0 75%,#0a0a0a 0) 0 0/96px 64px;opacity:.9;border-top:2px solid #e8c35a}
+main{padding-left:max(40px,env(safe-area-inset-left,0px));padding-right:max(40px,env(safe-area-inset-right,0px));padding-bottom:110px}
+header{padding-top:64px}
+.logo{font-family:Limelight,'Playfair Display',Georgia,serif;font-weight:400;font-style:normal;font-size:clamp(2.4rem,9vw,5.2rem);line-height:1.15;letter-spacing:.03em;gap:0}
+.logo .word{background:linear-gradient(180deg,#fff1b0,#e8c35a 52%,#a87a1d);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 16px #e8c35a88) drop-shadow(0 2px 0 #2a1d05)}
+.logo .mball{width:.66em;height:.66em;margin:0 .03em}
+.logo .mball::before{height:140px}
+.sub{color:#e8c35a;letter-spacing:.3em;margin:.9rem 0 1rem}
+#guess-form{position:relative;max-width:580px;padding:22px 24px;border:2px solid #e8c35a;border-radius:46px;background:#0a0a0a99;margin:14px auto 0;gap:12px}
+#guess-form::before,#guess-form::after{content:"";position:absolute;left:26px;right:26px;height:9px;background:radial-gradient(circle,#fff1b0 0 4px,transparent 4.6px) 0 0/14px 9px space no-repeat;filter:drop-shadow(0 0 5px #ffd24a)}
+#guess-form::before{top:5px}#guess-form::after{bottom:5px}
+input{border-radius:24px;border:1.5px solid #e8c35a;background:#050505;padding:12px 18px}
+#go{border-radius:24px;background:linear-gradient(#f6dc8a,#b8862b);border-color:#b8862b;padding:10px 22px}
+#options{background:#050505;border-color:#e8c35a;border-radius:14px}
+#options li[aria-selected=true],#options li:hover{background:#14261f}
+#status{margin:12px 0 6px}
+.hint{background:#050505d9;border:1px solid #e8c35a99;border-radius:12px}
+.hint.on{background:linear-gradient(#2a1d05,#06100c)}
+.scroller,.answerbar{background:#04100cf0;border:1.5px solid #e8c35a88;border-radius:18px;box-shadow:none;backdrop-filter:none}
+.row .name{background:#0b1a14d9;border:1px solid #e8c35a40;border-radius:10px}
+.row>div{min-height:58px}
+.av{width:48px;height:48px;background:#0a0a0a}
+.av.ini{font-size:.8rem}
+#end{background:#04100c;border-color:#e8c35a;box-shadow:none}
+.next{background:linear-gradient(90deg,rgba(232,195,90,.14),transparent);border-color:#e8c35a55}
+@media(max-width:700px){#guess-form{padding:20px 14px;border-radius:34px}.dc{width:22px;height:22px}.dc::after{inset:3px}}
+.answerbar{max-height:calc(100vh - 92px);overflow-y:auto}@media(max-width:980px){.answerbar{max-height:none;overflow:visible}}
