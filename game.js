@@ -208,6 +208,73 @@
     try { await navigator.clipboard.writeText(text); statusEl.textContent = "Copied!"; } catch { statusEl.textContent = text; }
   });
 
+  // ----- logo mirror ball: curved facets, slowly turning (same drawing as the game card) -----
+  // Mirror ball drawn from curved facets (option A, "Classic mirror"). Shared by the game logo and the game card.
+  const MB_TAU = Math.PI * 2;
+  function mbHash(i, j, s) { let h = (i * 374761393 + j * 668265263 + (s || 0) * 2147483647) >>> 0; h = (h ^ (h >>> 13)) * 1274126177 >>> 0; return ((h ^ (h >>> 16)) >>> 0) / 4294967295; }
+  function mbHex(h) { return [1, 3, 5].map((k) => parseInt(h.slice(k, k + 2), 16)); }
+  function mbMix(a, b, t) { return a.map((v, i) => v + (b[i] - v) * t); }
+  function mbRgb(c) { return "rgb(" + c.map((v) => Math.max(0, Math.min(255, v | 0))).join(",") + ")"; }
+  function mbStar(ctx, x, y, r, color, glow) {
+    ctx.save(); ctx.translate(x, y); ctx.fillStyle = color; if (glow) { ctx.shadowColor = glow; ctx.shadowBlur = r * 1.2; }
+    ctx.beginPath(); for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4 - Math.PI / 2, rr = k % 2 ? r * 0.2 : r; ctx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); }
+    ctx.closePath(); ctx.fill(); ctx.restore();
+  }
+  function mbTile(i, j, d) {
+    const n = mbHash(i, j, 0);
+    let c = mbMix(mbHex("#5b6280"), mbHex("#f6f8ff"), Math.min(1, d * 1.15));
+    c = mbMix(c, n > 0.5 ? mbHex("#9fb4ff") : mbHex("#ffe2a8"), 0.18 * n);
+    return c.map((v) => v * (0.82 + 0.3 * mbHash(i, j, 3)));
+  }
+  // o: { rows, cols, rot, tilt, maxGlints }
+  function mbBall(ctx, cx, cy, R, o) {
+    const tilt = o.tilt == null ? 0.32 : o.tilt, rot = o.rot || 0, rows = o.rows, cols = o.cols;
+    const Lv = [-0.55, 0.62, 0.56], Ln = Math.hypot(Lv[0], Lv[1], Lv[2]), L = Lv.map((x) => x / Ln);
+    const P = (lat, lon) => {
+      const x = Math.cos(lat) * Math.sin(lon), y = Math.sin(lat), z = Math.cos(lat) * Math.cos(lon);
+      return [x, y * Math.cos(tilt) - z * Math.sin(tilt), y * Math.sin(tilt) + z * Math.cos(tilt)];
+    };
+    ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, R, 0, MB_TAU); ctx.clip();
+    ctx.fillStyle = "#0a0a12"; ctx.fillRect(cx - R, cy - R, 2 * R, 2 * R);
+    const glints = [];
+    for (let i = 0; i < rows; i++) {
+      const la0 = -Math.PI / 2 + Math.PI * i / rows, la1 = -Math.PI / 2 + Math.PI * (i + 1) / rows;
+      for (let j = 0; j < cols; j++) {
+        const lo0 = MB_TAU * j / cols + rot, lo1 = MB_TAU * (j + 1) / cols + rot;
+        const c = [P(la0, lo0), P(la0, lo1), P(la1, lo1), P(la1, lo0)];
+        const m = P((la0 + la1) / 2, (lo0 + lo1) / 2); if (m[2] <= 0) continue;
+        const dif = Math.max(0, m[0] * L[0] + m[1] * L[1] + m[2] * L[2]);
+        ctx.beginPath();
+        c.forEach((p, k) => { const x = m[0] + (p[0] - m[0]) * 0.9, y = m[1] + (p[1] - m[1]) * 0.9, X = cx + R * x, Y = cy - R * y; k ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y); });
+        ctx.closePath(); ctx.fillStyle = mbRgb(mbTile(i, j, dif)); ctx.fill();
+        const spec = Math.pow(dif, 12);
+        if (spec > 0.35 || (mbHash(i, j, 9) > 0.93 && dif > 0.35)) glints.push([cx + R * m[0], cy - R * m[1], spec]);
+      }
+    }
+    const gr = ctx.createRadialGradient(cx - R * 0.35, cy - R * 0.4, R * 0.05, cx, cy, R);
+    gr.addColorStop(0, "rgba(255,255,255,.4)"); gr.addColorStop(0.35, "rgba(255,255,255,0)"); gr.addColorStop(0.8, "rgba(0,0,0,.08)"); gr.addColorStop(1, "rgba(0,0,0,.55)");
+    ctx.fillStyle = gr; ctx.fillRect(cx - R, cy - R, 2 * R, 2 * R); ctx.restore();
+    ctx.save(); ctx.lineWidth = Math.max(1, R * 0.025); ctx.strokeStyle = "rgba(255,255,255,.55)";
+    ctx.beginPath(); ctx.arc(cx, cy, R - ctx.lineWidth / 2, Math.PI * 0.95, Math.PI * 1.55); ctx.stroke(); ctx.restore();
+    glints.slice(0, o.maxGlints == null ? 9 : o.maxGlints).forEach(([x, y, s]) => mbStar(ctx, x, y, R * (0.07 + 0.1 * Math.min(1, s)), "#fff", "#fff"));
+  }
+
+  (function logoBall() {
+    const el = document.querySelector(".logo .mball"); if (!el) return;
+    const cv = document.createElement("canvas"); el.appendChild(cv);
+    const ctx = cv.getContext("2d");
+    const still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function size() { const w = el.getBoundingClientRect().width || 40, s = Math.ceil(w * Math.max(2, window.devicePixelRatio || 1)); if (cv.width !== s) { cv.width = cv.height = s; } }
+    function draw(t) {
+      size(); const s = cv.width; ctx.clearRect(0, 0, s, s);
+      mbBall(ctx, s / 2, s / 2, s / 2 - 1, { rows: 10, cols: 16, rot: 0.2 + (still ? 0 : t / 22000 * MB_TAU), maxGlints: 2 });
+    }
+    draw(0);
+    if (!still) { let last = 0; const loop = (t) => { if (t - last > 33) { last = t; draw(t); } requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
+    if (window.ResizeObserver) new ResizeObserver(() => draw(performance.now())).observe(el);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => draw(performance.now()));
+  })();
+
   // ----- marquee: a continuous string of bulbs around the guess bar -----
   const NS = "http://www.w3.org/2000/svg";
   function drawMarquee() {
